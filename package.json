@@ -1,0 +1,52 @@
+{
+  "name": "@earnings-anatomy/mcp-server",
+  "version": "0.1.0",
+  "description": "Official MCP server for querying standardized SEC 10-K/10-Q filings, income statements, and curated company universes from Earnings Anatomy.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "earnings-anatomy-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "server.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sec-filings",
+    "10-k",
+    "10-q",
+    "income-statements",
+    "fundamentals",
+    "xbrl",
+    "edgar",
+    "earnings-anatomy"
+  ],
+  "author": "Earnings Anatomy <earningsanatomy@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://earningsanatomy.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/earningsanatomy/earnings-anatomy-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
