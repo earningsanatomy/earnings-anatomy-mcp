@@ -4,14 +4,22 @@ Official Model Context Protocol (MCP) server and `SKILL.md` for the [Earnings An
 
 ## Quickstart (Claude Desktop, Cursor, Windsurf, Zed)
 
-Add to your MCP client configuration (works immediately with the public demo key `ea_demo_public_readonly` for `AAPL`, `GOOG`, `GOOGL`, `MSFT`, and `1-trillion-club` — IP rate-limited to **5 req/min, 20 req/day**):
+Clone and build locally (Node >= 18):
+
+```bash
+git clone https://github.com/earningsanatomy/earnings-anatomy-mcp.git
+cd earnings-anatomy-mcp
+npm install && npm run build
+```
+
+Then add to your MCP client configuration (works immediately with the public demo key `ea_demo_public_readonly` for `AAPL`, `GOOG`, `GOOGL`, `MSFT`, and `1-trillion-club` — IP rate-limited to **5 req/min, 20 req/day**):
 
 ```json
 {
   "mcpServers": {
     "earnings-anatomy": {
-      "command": "npx",
-      "args": ["-y", "@earnings-anatomy/mcp-server"],
+      "command": "node",
+      "args": ["/absolute/path/to/earnings-anatomy-mcp/dist/index.js"],
       "env": {
         "EARNINGS_ANATOMY_API_KEY": "ea_demo_public_readonly"
       }
@@ -20,7 +28,7 @@ Add to your MCP client configuration (works immediately with the public demo key
 }
 ```
 
-For full coverage across all SEC-filing companies, generate a personal `ea_live_...` key at [earningsanatomy.com/account/api-keys](https://earningsanatomy.com/account/api-keys).
+For full coverage across all SEC-filing companies, generate a personal `ea_live_...` key at [earningsanatomy.com/account/api-keys](https://earningsanatomy.com/account/api-keys) (see plans at [earningsanatomy.com/pricing](https://earningsanatomy.com/pricing)).
 
 ## Available Tools
 
@@ -39,4 +47,5 @@ For full coverage across all SEC-filing companies, generate a personal `ea_live_
 - Developer Docs: https://earningsanatomy.com/docs
 - OpenAPI Schema: https://earningsanatomy.com/api/openapi.json
 - `llms.txt`: https://earningsanatomy.com/llms.txt
-- Python SDK: https://github.com/earningsanatomy/earnings-anatomy-python
+- Python SDK (PyPI): `pip install earnings-anatomy` (https://pypi.org/project/earnings-anatomy/)
+- Python SDK (GitHub): https://github.com/earningsanatomy/earnings-anatomy-python
